@@ -1,0 +1,410 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--mc-blue:#1a6db5;--mc-blue-l:#e8f2fb;--mc-teal:#0F6E56;--mc-teal-l:#E1F5EE;--mc-gray:#f7f8fa;--mc-border:#e2e8f0;--mc-text:#1a202c;--mc-muted:#64748b;--mc-white:#fff}
+body{font-family:'DM Sans',sans-serif;background:#f0f4f8;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:1.5rem 0.5rem}
+.nav-tabs{display:flex;gap:6px;background:#fff;border:0.5px solid var(--mc-border);border-radius:50px;padding:4px;margin-bottom:1.5rem;flex-wrap:wrap;justify-content:center}
+.nav-tab{padding:7px 14px;border-radius:50px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--mc-muted);cursor:pointer;transition:all .2s}
+.nav-tab.active{background:var(--mc-blue);color:#fff}
+.screen{display:none;width:100%;max-width:420px}
+.screen.active{display:block}
+.phone{background:#fff;border-radius:36px;border:1.5px solid var(--mc-border);overflow:hidden;box-shadow:0 8px 40px rgba(26,109,181,.10);min-height:780px;display:flex;flex-direction:column;position:relative}
+.status-bar{background:var(--mc-blue);padding:10px 24px 8px;display:flex;justify-content:space-between;align-items:center}
+.status-bar span{color:#fff;font-size:11px;font-weight:500}
+.login-hero{background:linear-gradient(160deg,#1a6db5 0%,#0F6E56 100%);padding:36px 28px 28px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.logo-mark{width:54px;height:54px;background:rgba(255,255,255,.18);border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.login-hero h1{font-family:'Playfair Display',serif;font-size:22px;color:#fff;font-weight:600}
+.login-hero p{font-size:13px;color:rgba(255,255,255,.75);text-align:center}
+.role-toggle{display:flex;background:rgba(255,255,255,.15);border-radius:30px;padding:3px;width:100%;margin-top:8px}
+.role-btn{flex:1;padding:8px;border:none;background:transparent;color:rgba(255,255,255,.75);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;border-radius:26px;transition:all .2s}
+.role-btn.active{background:#fff;color:var(--mc-blue)}
+.login-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.field-group{display:flex;flex-direction:column;gap:5px}
+.field-group label{font-size:12px;font-weight:500;color:var(--mc-muted);letter-spacing:.3px;text-transform:uppercase}
+.field-group input{border:1px solid var(--mc-border);border-radius:10px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--mc-text);outline:none}
+.btn-primary{background:var(--mc-blue);color:#fff;border:none;border-radius:12px;padding:14px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+.btn-outline{background:transparent;color:var(--mc-blue);border:1.5px solid var(--mc-blue);border-radius:12px;padding:13px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+.link-row{text-align:center;font-size:13px;color:var(--mc-muted)}
+.link-row a{color:var(--mc-blue);font-weight:500;cursor:pointer}
+.divider{display:flex;align-items:center;gap:10px;color:var(--mc-muted);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--mc-border)}
+.register-header{background:linear-gradient(135deg,#1a6db5,#0F6E56);padding:28px 24px 22px;display:flex;align-items:center;gap:12px}
+.back-btn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.register-header h2{font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:600}
+.register-body{padding:22px 24px 28px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;flex:1}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.select-field{border:1px solid var(--mc-border);border-radius:10px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--mc-text);background:#fff;outline:none;width:100%}
+.dash-header{background:linear-gradient(135deg,#1a6db5,#0F6E56);padding:22px 22px 28px}
+.dash-header .greeting{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:2px}
+.dash-header h2{font-family:'Playfair Display',serif;font-size:22px;color:#fff;font-weight:600}
+.dash-header .subtitle{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px}
+.search-bar{background:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-top:16px}
+.search-bar input{border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--mc-text);width:100%;background:transparent}
+.dash-body{padding:18px 18px 80px;display:flex;flex-direction:column;gap:18px;overflow-y:auto;flex:1;background:var(--mc-gray)}
+.section-label{font-size:13px;font-weight:600;color:var(--mc-text);margin-bottom:10px}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{background:#fff;border-radius:14px;border:0.5px solid var(--mc-border);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.stat-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:4px}
+.stat-card .num{font-size:22px;font-weight:600;color:var(--mc-text)}
+.stat-card .lbl{font-size:11px;color:var(--mc-muted);font-weight:500}
+.upcoming-card{background:#fff;border-radius:14px;border:0.5px solid var(--mc-border);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.avatar{width:44px;height:44px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600}
+.upcoming-card .doc-name{font-size:14px;font-weight:600;color:var(--mc-text)}
+.upcoming-card .doc-spec{font-size:12px;color:var(--mc-muted);margin-top:1px}
+.time-chip{display:inline-flex;align-items:center;gap:5px;background:var(--mc-blue-l);color:var(--mc-blue);font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;margin-top:6px}
+.join-btn{background:var(--mc-blue);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;align-self:center}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.doc-card{background:#fff;border-radius:14px;border:0.5px solid var(--mc-border);padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.doc-avatar-big{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+.doc-card .dname{font-size:13px;font-weight:600;color:var(--mc-text);text-align:center}
+.doc-card .dspec{font-size:11px;color:var(--mc-muted);text-align:center}
+.doc-card .rating{font-size:11px;color:#e59e0d;font-weight:600}
+.book-small{background:var(--mc-blue-l);color:var(--mc-blue);border:none;border-radius:8px;padding:6px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;width:100%;margin-top:4px}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:0.5px solid var(--mc-border);display:flex;justify-content:space-around;padding:10px 0 12px;border-radius:0 0 34px 34px}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:2px 12px}
+.nav-item svg{width:20px;height:20px}
+.nav-item span{font-size:10px;font-weight:500;color:var(--mc-muted)}
+.nav-item.active span{color:var(--mc-blue)}
+.booking-header{background:linear-gradient(135deg,#1a6db5,#0F6E56);padding:24px 22px 20px;display:flex;align-items:center;gap:12px}
+.booking-header h2{font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:600}
+.booking-body{padding:18px 18px 80px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;flex:1;background:var(--mc-gray)}
+.doc-summary{background:#fff;border-radius:14px;border:0.5px solid var(--mc-border);padding:16px;display:flex;gap:12px;align-items:center}
+.doc-summary .name{font-size:15px;font-weight:600;color:var(--mc-text)}
+.doc-summary .spec{font-size:12px;color:var(--mc-muted);margin-top:1px}
+.doc-summary .rate{font-size:13px;color:var(--mc-blue);font-weight:600;margin-top:4px}
+.section-card{background:#fff;border-radius:14px;border:0.5px solid var(--mc-border);padding:16px}
+.section-card h3{font-size:13px;font-weight:600;color:var(--mc-text);margin-bottom:12px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-day-name{font-size:10px;color:var(--mc-muted);text-align:center;font-weight:500;padding-bottom:4px}
+.cal-day{font-size:12px;text-align:center;padding:7px 2px;border-radius:8px;cursor:pointer;color:var(--mc-text);font-weight:500;border:1px solid transparent}
+.cal-day.past{color:#c0c8d4;cursor:default}
+.cal-day.active{background:var(--mc-blue);color:#fff}
+.time-slots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.time-slot{padding:9px 4px;text-align:center;border:1px solid var(--mc-border);border-radius:10px;font-size:12px;font-weight:500;cursor:pointer;color:var(--mc-muted);background:#fff;transition:all .2s}
+.time-slot.active{border-color:var(--mc-blue);background:var(--mc-blue-l);color:var(--mc-blue)}
+.time-slot.unavail{background:var(--mc-gray);color:#c0c8d4;cursor:default}
+.type-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type-card{border:1px solid var(--mc-border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all .2s}
+.type-card.active{border-color:var(--mc-blue);background:var(--mc-blue-l)}
+.type-card .type-icon{font-size:20px;margin-bottom:4px}
+.type-card .type-name{font-size:13px;font-weight:600;color:var(--mc-text)}
+.type-card .type-desc{font-size:11px;color:var(--mc-muted);margin-top:1px}
+.confirm-row{display:flex;flex-direction:column;gap:8px}
+.confirm-item{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.confirm-item .ci-label{color:var(--mc-muted)}
+.confirm-item .ci-val{color:var(--mc-text);font-weight:500}
+.total-row{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;padding-top:10px;border-top:1px solid var(--mc-border);margin-top:6px}
+.total-row .total-val{color:var(--mc-blue)}
+.btn-book{background:linear-gradient(135deg,#1a6db5,#0F6E56);color:#fff;border:none;border-radius:14px;padding:15px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+
+/* CONFIRMATION SCREEN */
+.confirm-phone-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 20px 88px;background:var(--mc-gray);gap:16px;overflow-y:auto}
+.confirm-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 4px}
+.confirm-badge{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#1a6db5,#0F6E56);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 6px 24px rgba(26,109,181,.28)}
+.confirm-hero h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--mc-text);font-weight:600;text-align:center}
+.confirm-hero p{font-size:13px;color:var(--mc-muted);text-align:center;line-height:1.55;max-width:280px}
+.appt-detail-card{background:#fff;border-radius:14px;border:0.5px solid var(--mc-border);padding:16px;width:100%}
+.appt-detail-card .card-title{font-size:11px;font-weight:600;color:var(--mc-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px}
+.detail-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--mc-border)}
+.detail-row:last-child{border-bottom:none;padding-bottom:0}
+.detail-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.detail-row .di-label{font-size:11px;color:var(--mc-muted);margin-bottom:1px}
+.detail-row .di-val{font-size:13px;font-weight:600;color:var(--mc-text)}
+.ref-badge{display:inline-block;background:var(--mc-blue-l);color:var(--mc-blue);font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:2px}
+.email-banner{background:#e1f5ee;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;width:100%}
+.email-banner span{font-size:12px;color:#0F6E56;line-height:1.45}
+.btn-conf-home{background:var(--mc-blue);color:#fff;border:none;border-radius:12px;padding:14px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+.btn-conf-cal{background:#fff;color:var(--mc-blue);border:1.5px solid var(--mc-blue);border-radius:12px;padding:13px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;width:100%}
+</style>
+
+<h2 class="sr-only">MediConnect interactive prototype — 5 screens: Login, Register, Dashboard, Booking, and Confirmation</h2>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showScreen('login')">Login</button>
+  <button class="nav-tab" onclick="showScreen('register')">Register</button>
+  <button class="nav-tab" onclick="showScreen('dashboard')">Dashboard</button>
+  <button class="nav-tab" onclick="showScreen('booking')">Booking</button>
+  <button class="nav-tab" onclick="showScreen('confirm')">Confirmation</button>
+</div>
+
+<!-- LOGIN -->
+<div class="screen active" id="sc-login">
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>●●● ▐▌</span></div>
+  <div class="login-hero">
+    <div class="logo-mark">
+      <svg viewBox="0 0 30 30" fill="none"><path d="M15 3L27 9V21L15 27L3 21V9L15 3Z" stroke="white" stroke-width="1.5"/><path d="M15 10V20M10 15H20" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <h1>MediConnect</h1>
+    <p>Your health, seamlessly connected</p>
+    <div class="role-toggle">
+      <button class="role-btn active" id="role-patient" onclick="setRole('patient')">Patient</button>
+      <button class="role-btn" id="role-consultant" onclick="setRole('consultant')">Consultant</button>
+    </div>
+  </div>
+  <div class="login-body">
+    <div id="login-role-label" style="background:var(--mc-blue-l);border-radius:10px;padding:9px 14px;font-size:12px;color:var(--mc-blue);font-weight:500;text-align:center">Signing in as <strong id="role-display">Patient</strong></div>
+    <div class="field-group"><label>Email</label><input type="email" value="maria@email.com"/></div>
+    <div class="field-group"><label>Password</label><input type="password" value="••••••••"/></div>
+    <div style="text-align:right"><a style="font-size:12px;color:var(--mc-blue);cursor:pointer">Forgot password?</a></div>
+    <button class="btn-primary" onclick="showScreen('dashboard')">Sign In</button>
+    <div class="divider">or</div>
+    <button class="btn-outline" onclick="showScreen('register')">Create Account</button>
+    <div class="link-row">By continuing, you agree to our <a>Terms</a> &amp; <a>Privacy Policy</a></div>
+  </div>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div class="screen" id="sc-register">
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>●●● ▐▌</span></div>
+  <div class="register-header">
+    <button class="back-btn" onclick="showScreen('login')">←</button>
+    <div><h2>Create Account</h2><p style="font-size:12px;color:rgba(255,255,255,.7);margin-top:1px">Join MediConnect today</p></div>
+  </div>
+  <div class="register-body">
+    <div class="role-toggle" style="background:#f0f4f8;padding:3px;border-radius:30px">
+      <button class="role-btn active" style="color:var(--mc-blue);background:#fff" id="reg-role-patient" onclick="setRegRole('patient')">Patient</button>
+      <button class="role-btn" id="reg-role-consultant" onclick="setRegRole('consultant')">Consultant</button>
+    </div>
+    <div class="row-2">
+      <div class="field-group"><label>First Name</label><input type="text" placeholder="Maria"/></div>
+      <div class="field-group"><label>Last Name</label><input type="text" placeholder="Santos"/></div>
+    </div>
+    <div class="field-group"><label>Email</label><input type="email" placeholder="you@email.com"/></div>
+    <div class="field-group"><label>Phone</label><input type="tel" placeholder="+63 9XX XXX XXXX"/></div>
+    <div class="field-group"><label>Date of Birth</label><input type="date"/></div>
+    <div id="consultant-fields" style="display:none;flex-direction:column;gap:10px">
+      <div class="field-group"><label>Medical License No.</label><input type="text" placeholder="PRC-XXXXXX"/></div>
+      <div class="field-group"><label>Specialty</label><select class="select-field"><option>Select specialty...</option><option>General Practice</option><option>Cardiology</option><option>Dermatology</option><option>Pediatrics</option><option>Neurology</option></select></div>
+      <div class="field-group"><label>Years of Experience</label><input type="number" placeholder="e.g. 8"/></div>
+    </div>
+    <div class="field-group"><label>Password</label><input type="password" placeholder="Min. 8 characters"/></div>
+    <div class="field-group"><label>Confirm Password</label><input type="password" placeholder="Repeat password"/></div>
+    <button class="btn-primary" onclick="showScreen('dashboard')">Create Account</button>
+    <div class="link-row">Already have an account? <a onclick="showScreen('login')">Sign in</a></div>
+  </div>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="screen" id="sc-dashboard">
+<div class="phone" style="position:relative">
+  <div class="status-bar"><span>9:41</span><span>●●● ▐▌</span></div>
+  <div class="dash-header">
+    <div class="greeting">Good morning 👋</div>
+    <h2>Maria Santos</h2>
+    <div class="subtitle">How are you feeling today?</div>
+    <div class="search-bar"><span>🔍</span><input placeholder="Search doctors, specialties..."/></div>
+  </div>
+  <div class="dash-body">
+    <div>
+      <div class="section-label">Overview</div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-icon" style="background:#e8f2fb">📅</div><div class="num">3</div><div class="lbl">Upcoming</div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:#e1f5ee">✅</div><div class="num">12</div><div class="lbl">Completed</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Next Appointment</div>
+      <div class="upcoming-card">
+        <div class="avatar" style="background:#e8f2fb;color:var(--mc-blue)">JR</div>
+        <div style="flex:1"><div class="doc-name">Dr. Jose Reyes</div><div class="doc-spec">Cardiologist</div><div class="time-chip">📅 Today, 2:30 PM</div></div>
+        <button class="join-btn">Join</button>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Available Doctors</div>
+      <div class="doc-grid">
+        <div class="doc-card" onclick="showScreen('booking')"><div class="doc-avatar-big" style="background:#e8f2fb;color:var(--mc-blue)">AC</div><div class="dname">Dr. Ana Cruz</div><div class="dspec">Dermatologist</div><div class="rating">★ 4.9</div><button class="book-small">Book</button></div>
+        <div class="doc-card" onclick="showScreen('booking')"><div class="doc-avatar-big" style="background:#e1f5ee;color:var(--mc-teal)">ML</div><div class="dname">Dr. Marco Lim</div><div class="dspec">Pediatrician</div><div class="rating">★ 4.8</div><button class="book-small">Book</button></div>
+        <div class="doc-card" onclick="showScreen('booking')"><div class="doc-avatar-big" style="background:#faeeda;color:#854F0B">SD</div><div class="dname">Dr. Sofia Del</div><div class="dspec">Neurologist</div><div class="rating">★ 4.7</div><button class="book-small">Book</button></div>
+        <div class="doc-card" onclick="showScreen('booking')"><div class="doc-avatar-big" style="background:#fcebeb;color:#A32D2D">RP</div><div class="dname">Dr. Ramon P.</div><div class="dspec">Orthopedics</div><div class="rating">★ 4.9</div><button class="book-small">Book</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 3L21 9V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V9Z" stroke="#1a6db5" stroke-width="1.5"/></svg><span style="color:var(--mc-blue)">Home</span></div>
+    <div class="nav-item" onclick="showScreen('booking')"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#64748b" stroke-width="1.5"/><path d="M3 9H21M9 4V9M15 4V9" stroke="#64748b" stroke-width="1.5"/></svg><span>Appointments</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#64748b" stroke-width="1.5"/><path d="M4 20C4 16.69 7.58 14 12 14C16.42 14 20 16.69 20 20" stroke="#64748b" stroke-width="1.5"/></svg><span>Profile</span></div>
+  </div>
+</div>
+</div>
+
+<!-- BOOKING -->
+<div class="screen" id="sc-booking">
+<div class="phone" style="position:relative">
+  <div class="status-bar"><span>9:41</span><span>●●● ▐▌</span></div>
+  <div class="booking-header">
+    <button class="back-btn" onclick="showScreen('dashboard')">←</button>
+    <div><h2>Book Appointment</h2><p style="font-size:12px;color:rgba(255,255,255,.7);margin-top:1px">Schedule your consultation</p></div>
+  </div>
+  <div class="booking-body">
+    <div class="doc-summary">
+      <div class="doc-avatar-big" style="background:#e8f2fb;color:var(--mc-blue);width:50px;height:50px;border-radius:12px;flex-shrink:0">AC</div>
+      <div><div class="name">Dr. Ana Cruz</div><div class="spec">Dermatologist · 12 yrs exp</div><div class="rate">₱800 / session</div></div>
+    </div>
+    <div class="section-card">
+      <h3>Select Date</h3>
+      <div class="cal-grid">
+        <div class="cal-day-name">Su</div><div class="cal-day-name">Mo</div><div class="cal-day-name">Tu</div><div class="cal-day-name">We</div><div class="cal-day-name">Th</div><div class="cal-day-name">Fr</div><div class="cal-day-name">Sa</div>
+        <div class="cal-day past">27</div><div class="cal-day past">28</div><div class="cal-day past">29</div><div class="cal-day past">30</div><div class="cal-day">1</div><div class="cal-day">2</div><div class="cal-day">3</div>
+        <div class="cal-day">4</div><div class="cal-day active" onclick="selDay(this,'5 May')">5</div><div class="cal-day" onclick="selDay(this,'6 May')">6</div><div class="cal-day" onclick="selDay(this,'7 May')">7</div><div class="cal-day" onclick="selDay(this,'8 May')">8</div><div class="cal-day" onclick="selDay(this,'9 May')">9</div><div class="cal-day" onclick="selDay(this,'10 May')">10</div>
+        <div class="cal-day" onclick="selDay(this,'11 May')">11</div><div class="cal-day" onclick="selDay(this,'12 May')">12</div><div class="cal-day" onclick="selDay(this,'13 May')">13</div><div class="cal-day" onclick="selDay(this,'14 May')">14</div><div class="cal-day" onclick="selDay(this,'15 May')">15</div>
+      </div>
+    </div>
+    <div class="section-card">
+      <h3>Select Time</h3>
+      <div class="time-slots">
+        <div class="time-slot unavail">9:00 AM</div>
+        <div class="time-slot" onclick="selTime(this,'9:30 AM')">9:30 AM</div>
+        <div class="time-slot active" onclick="selTime(this,'10:00 AM')">10:00 AM</div>
+        <div class="time-slot" onclick="selTime(this,'10:30 AM')">10:30 AM</div>
+        <div class="time-slot unavail">11:00 AM</div>
+        <div class="time-slot" onclick="selTime(this,'2:00 PM')">2:00 PM</div>
+        <div class="time-slot" onclick="selTime(this,'2:30 PM')">2:30 PM</div>
+        <div class="time-slot" onclick="selTime(this,'3:00 PM')">3:00 PM</div>
+        <div class="time-slot unavail">3:30 PM</div>
+      </div>
+    </div>
+    <div class="section-card">
+      <h3>Consultation Type</h3>
+      <div class="type-row">
+        <div class="type-card active" id="type-online" onclick="selType('online')"><div class="type-icon">💻</div><div class="type-name">Online</div><div class="type-desc">Video call</div></div>
+        <div class="type-card" id="type-inperson" onclick="selType('inperson')"><div class="type-icon">🏥</div><div class="type-name">In-Person</div><div class="type-desc">Clinic visit</div></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <h3>Order Summary</h3>
+      <div class="confirm-row">
+        <div class="confirm-item"><span class="ci-label">Doctor</span><span class="ci-val">Dr. Ana Cruz</span></div>
+        <div class="confirm-item"><span class="ci-label">Date</span><span class="ci-val" id="sum-date">5 May 2026</span></div>
+        <div class="confirm-item"><span class="ci-label">Time</span><span class="ci-val" id="sum-time">10:00 AM</span></div>
+        <div class="confirm-item"><span class="ci-label">Type</span><span class="ci-val" id="sum-type">Online</span></div>
+        <div class="confirm-item"><span class="ci-label">Consultation Fee</span><span class="ci-val">₱800</span></div>
+      </div>
+      <div class="total-row"><span>Total</span><span class="total-val">₱800</span></div>
+    </div>
+    <button class="btn-book" onclick="goConfirm()">Confirm Booking</button>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('dashboard')"><svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 3L21 9V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V9Z" stroke="#64748b" stroke-width="1.5"/></svg><span>Home</span></div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#1a6db5" stroke-width="1.5"/><path d="M3 9H21M9 4V9M15 4V9" stroke="#1a6db5" stroke-width="1.5"/></svg><span style="color:var(--mc-blue)">Appointments</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#64748b" stroke-width="1.5"/><path d="M4 20C4 16.69 7.58 14 12 14C16.42 14 20 16.69 20 20" stroke="#64748b" stroke-width="1.5"/></svg><span>Profile</span></div>
+  </div>
+</div>
+</div>
+
+<!-- CONFIRMATION -->
+<div class="screen" id="sc-confirm">
+<div class="phone" style="position:relative">
+  <div class="status-bar"><span>9:41</span><span>●●● ▐▌</span></div>
+  <div style="background:linear-gradient(135deg,#1a6db5,#0F6E56);padding:22px 22px 20px;flex-shrink:0">
+    <p style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:2px">Appointment</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;font-weight:600">Confirmation</h2>
+  </div>
+  <div class="confirm-phone-body">
+    <div class="confirm-hero">
+      <div class="confirm-badge">✅</div>
+      <h2>Booking Confirmed!</h2>
+      <p>Your appointment has been successfully scheduled. We look forward to seeing you!</p>
+    </div>
+    <div class="appt-detail-card">
+      <div class="card-title">Appointment Details</div>
+      <div class="detail-row">
+        <div class="detail-icon" style="background:#e8f2fb;font-size:18px">👩‍⚕️</div>
+        <div><div class="di-label">Doctor</div><div class="di-val">Dr. Ana Cruz</div></div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon" style="background:#e8f2fb;font-size:14px">📅</div>
+        <div><div class="di-label">Date</div><div class="di-val" id="conf-date-disp">5 May 2026, Monday</div></div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon" style="background:#e8f2fb;font-size:14px">🕙</div>
+        <div><div class="di-label">Time</div><div class="di-val" id="conf-time-disp">10:00 AM</div></div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon" style="background:#e8f2fb;font-size:14px">💻</div>
+        <div><div class="di-label">Consultation Type</div><div class="di-val" id="conf-type-disp">Online (Video Call)</div></div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon" style="background:#e8f2fb;font-size:14px">🔖</div>
+        <div>
+          <div class="di-label">Reference No.</div>
+          <div style="margin-top:3px"><span style="background:var(--mc-blue-l);color:var(--mc-blue);font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px">#MC-20260511-0042</span></div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon" style="background:#e8f2fb;font-size:14px">💳</div>
+        <div><div class="di-label">Amount Paid</div><div class="di-val" style="color:var(--mc-blue)">₱800.00</div></div>
+      </div>
+    </div>
+    <div class="email-banner">
+      <span style="font-size:18px">📧</span>
+      <span>A confirmation has been sent to <strong>maria@email.com</strong></span>
+    </div>
+    <button class="btn-conf-home" onclick="showScreen('dashboard')">Back to Home</button>
+    <button class="btn-conf-cal">+ Add to Calendar</button>
+  </div>
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="showScreen('dashboard')"><svg viewBox="0 0 24 24" fill="none"><path d="M3 9L12 3L21 9V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V9Z" stroke="#64748b" stroke-width="1.5"/></svg><span>Home</span></div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#1a6db5" stroke-width="1.5"/><path d="M3 9H21M9 4V9M15 4V9" stroke="#1a6db5" stroke-width="1.5"/></svg><span style="color:var(--mc-blue)">Appointments</span></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#64748b" stroke-width="1.5"/><path d="M4 20C4 16.69 7.58 14 12 14C16.42 14 20 16.69 20 20" stroke="#64748b" stroke-width="1.5"/></svg><span>Profile</span></div>
+  </div>
+</div>
+</div>
+
+<script>
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sc-'+id).classList.add('active');
+  var tabs=['login','register','dashboard','booking','confirm'];
+  var idx=tabs.indexOf(id);
+  if(idx>=0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+}
+function setRole(r){
+  document.getElementById('role-patient').classList.toggle('active',r==='patient');
+  document.getElementById('role-consultant').classList.toggle('active',r==='consultant');
+  document.getElementById('role-display').textContent=r==='patient'?'Patient':'Consultant';
+}
+function setRegRole(r){
+  var pp=document.getElementById('reg-role-patient');
+  var cp=document.getElementById('reg-role-consultant');
+  var cf=document.getElementById('consultant-fields');
+  pp.classList.toggle('active',r==='patient');
+  cp.classList.toggle('active',r==='consultant');
+  pp.style.background=r==='patient'?'#fff':'transparent';
+  cp.style.background=r==='consultant'?'#fff':'transparent';
+  pp.style.color=r==='patient'?'var(--mc-blue)':'#64748b';
+  cp.style.color=r==='consultant'?'var(--mc-blue)':'#64748b';
+  cf.style.display=r==='consultant'?'flex':'none';
+}
+var selDateStr='5 May', selTimeStr='10:00 AM', selTypeStr='Online';
+function selDay(el,label){
+  document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('active'));
+  el.classList.add('active');
+  selDateStr=label;
+  document.getElementById('sum-date').textContent=label+' 2026';
+}
+function selTime(el,label){
+  document.querySelectorAll('.time-slot:not(.unavail)').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  selTimeStr=label;
+  document.getElementById('sum-time').textContent=label;
+}
+function selType(t){
+  document.getElementById('type-online').classList.toggle('active',t==='online');
+  document.getElementById('type-inperson').classList.toggle('active',t==='inperson');
+  selTypeStr=t==='online'?'Online':'In-Person';
+  document.getElementById('sum-type').textContent=selTypeStr;
+}
+function goConfirm(){
+  document.getElementById('conf-date-disp').textContent=selDateStr+' 2026';
+  document.getElementById('conf-time-disp').textContent=selTimeStr;
+  document.getElementById('conf-type-disp').textContent=selTypeStr==='Online'?'Online (Video Call)':'In-Person (Clinic Visit)';
+  showScreen('confirm');
+}
+</script>
